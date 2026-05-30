@@ -106,7 +106,7 @@
     </div>
 
     {{-- Right: Horizontal Card Carousel (Foxico-style perspective) --}}
-    <div class="hidden lg:block absolute right-0 top-1/2 -translate-y-1/2 z-20" id="hero-cards-wrapper" style="width: 55%; max-width: 680px;">
+    <div class="hidden lg:block absolute right-0 top-1/2 -translate-y-1/2 z-20" id="hero-cards-wrapper" style="width: 55%; max-width: 680px; opacity: 0; transition: opacity 0.45s ease;">
         <div class="relative w-full" style="height: 440px; perspective: 1200px;">
             @foreach($featuredDestinations->take(5) as $index => $dest)
             @php
@@ -302,19 +302,19 @@
 <section class="pt-32 md:pt-20 pb-12 bg-white border-b border-gray-50">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex items-start justify-between md:justify-center gap-2 md:gap-10 max-w-3xl mx-auto">
-            <div class="px-1 md:px-4 py-3 text-center flex-1">
+            <div class="px-1 md:px-4 py-3 text-center flex-1" data-aos="fade-up" data-aos-delay="0">
                 <img src="{{ asset('images/logo_travel.png') }}?v={{ filemtime(public_path('images/logo_travel.png')) }}" alt="Travel experiences" class="mx-auto mb-3 h-12 w-12 object-contain">
                 <p class="text-primary-500 text-xs font-black leading-none">24,000+</p>
                 <p class="text-dark-900 text-sm font-bold mt-2">Travel Experiences</p>
             </div>
 
-            <div class="px-1 md:px-4 py-3 text-center flex-1">
+            <div class="px-1 md:px-4 py-3 text-center flex-1" data-aos="fade-up" data-aos-delay="150">
                 <img src="{{ asset('images/logo_destinasion.png') }}?v={{ filemtime(public_path('images/logo_destinasion.png')) }}" alt="Countries" class="mx-auto mb-3 h-12 w-12 object-contain">
                 <p class="text-primary-500 text-xs font-black leading-none">55+</p>
                 <p class="text-dark-900 text-sm font-bold mt-2">Countries</p>
             </div>
 
-            <div class="px-1 md:px-4 py-3 text-center flex-1">
+            <div class="px-1 md:px-4 py-3 text-center flex-1" data-aos="fade-up" data-aos-delay="300">
                 <img src="{{ asset('images/logo_user.png') }}?v={{ filemtime(public_path('images/logo_user.png')) }}" alt="Users per year" class="mx-auto mb-3 h-12 w-12 object-contain">
                 <p class="text-primary-500 text-xs font-black leading-none">84 Million+</p>
                 <p class="text-dark-900 text-sm font-bold mt-2">User per year</p>
@@ -329,7 +329,7 @@
 <section class="pt-24 pb-12 md:pt-28 md:pb-20 bg-white relative z-20">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {{-- Section Header --}}
-        <div class="text-center mb-20">
+        <div class="text-center mb-20" data-aos="fade-up">
             <h2 class="text-4xl md:text-5xl font-black text-dark-900 leading-tight">
                 Discover the Best <span class="text-primary-500 text-stroke-thin">Open Trip</span> <br> of the Month
             </h2>
@@ -340,9 +340,9 @@
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             {{-- Left: Featured Large Card (Desktop Only) --}}
-            <div class="hidden lg:block lg:col-span-5 h-[700px]">
-                <div class="group relative h-full rounded-lg overflow-hidden shadow-2xl transition-all duration-700 hover:shadow-primary-500/20">
-                    <img src="{{ asset('images/destinations/bali.png') }}" alt="Featured" class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110">
+            <div class="hidden lg:block lg:col-span-5 h-[700px]" data-aos="fade-right" data-aos-delay="100">
+                <div class="group relative h-full rounded-lg overflow-hidden shadow-2xl transition-[box-shadow] duration-500 hover:shadow-primary-500/20 transform-gpu">
+                    <img src="{{ asset('images/destinations/bali.png') }}" alt="Featured" class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-110 transform-gpu">
                     <div class="absolute inset-0 bg-gradient-to-t from-dark-900/90 via-dark-900/10 to-transparent"></div>
                     
                     {{-- Mini Slider indicators --}}
@@ -365,8 +365,10 @@
             {{-- Right: Grid of Cards --}}
             <div class="lg:col-span-7 grid grid-cols-2 md:grid-cols-2 gap-3 md:gap-8">
                 @foreach($popularDestinations->take(4) as $dest)
-                <div class="group bg-white rounded-lg overflow-hidden transition-all duration-500 hover:-translate-y-2">
-                    <div class="relative h-[120px] md:h-[220px] rounded-lg overflow-hidden m-1 md:m-2">
+                {{-- AOS wrapper terpisah agar tidak override CSS hover transition --}}
+                <div data-aos="zoom-in-up" data-aos-delay="{{ $loop->index * 100 }}">
+                <div class="group bg-white rounded-lg overflow-hidden transform-gpu transition-transform duration-300 ease-out hover:-translate-y-2">
+                    <div class="relative h-[120px] md:h-[220px] rounded-lg overflow-hidden m-1 md:m-2 transform-gpu">
                         @php
                             $localImages = [
                                 'raja-ampat-paradise' => 'images/destinations/raja-ampat.png',
@@ -376,11 +378,11 @@
                                 'yogyakarta-heritage-tour' => 'images/destinations/yogyakarta.png',
                                 'dieng-plateau-adventure' => 'images/destinations/dieng.png',
                             ];
-                            $cardImg = $dest->featured_image 
-                                ? asset('storage/' . $dest->featured_image) 
+                            $cardImg = $dest->featured_image
+                                ? asset('storage/' . $dest->featured_image)
                                 : (isset($localImages[$dest->slug]) ? asset($localImages[$dest->slug]) : 'https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=800&q=80&fit=crop');
                         @endphp
-                        <img src="{{ $cardImg }}" alt="{{ $dest->name }}" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                        <img src="{{ $cardImg }}" alt="{{ $dest->name }}" class="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-110 transform-gpu">
                     </div>
                     <div class="p-3 md:p-6 pt-2">
                         <h4 class="text-sm md:text-lg font-black text-dark-900 mb-1 md:mb-2 truncate">{{ $dest->name }}</h4>
@@ -393,6 +395,7 @@
                         </div>
                     </div>
                 </div>
+                </div>{{-- /AOS wrapper --}}
                 @endforeach
             </div>
         </div>
@@ -417,10 +420,12 @@
         <div class="absolute inset-0 bg-gradient-to-t from-dark-900/70 via-dark-900/20 to-transparent"></div>
 
         <div class="relative z-10 flex h-full flex-col items-center justify-center px-6 text-center">
-            <h2 class="max-w-3xl text-3xl md:text-5xl font-black leading-tight text-white">
+            <h2 class="max-w-3xl text-3xl md:text-5xl font-black leading-tight text-white"
+                data-aos="fade-up" data-aos-duration="900">
                 Rasakan Liburan Pantai yang Lebih Hidup
             </h2>
-            <p class="mt-5 max-w-2xl text-sm md:text-base font-medium leading-relaxed text-white/80">
+            <p class="mt-5 max-w-2xl text-sm md:text-base font-medium leading-relaxed text-white/80"
+               data-aos="fade-up" data-aos-delay="200" data-aos-duration="900">
                 Dari pasir putih, ombak tenang, sampai perjalanan bareng teman baru, semua bisa kamu mulai dari paket open trip pilihan Travelin.
             </p>
         </div>
@@ -434,20 +439,20 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {{-- Section Header --}}
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 md:mb-16 text-center md:text-left">
-            <div class="max-w-xl mx-auto md:mx-0">
+            <div class="max-w-xl mx-auto md:mx-0" data-aos="fade-right">
                 <h2 class="text-3xl md:text-5xl font-black text-dark-900 leading-tight">Popular <br> <span class="text-primary-500 text-stroke-thin">Open Trips</span></h2>
                 <p class="text-dark-300 text-[10px] md:text-sm mt-4 font-medium uppercase tracking-[0.2em] opacity-60 leading-relaxed">Explore our all-inclusive packages this month, featuring the best destinations.</p>
             </div>
         </div>
 
         {{-- Horizontal Scroll Container --}}
-        <div class="relative group/scroll">
+        <div class="relative group/scroll" data-aos="fade-up" data-aos-delay="100">
             <div class="overflow-x-auto pb-8 md:pb-14 hide-scrollbar scroll-smooth" id="popular-scroll">
             <div class="flex gap-4 md:gap-6 w-max px-0.5">
                 @foreach($popularDestinations as $dest)
-                <div class="w-[85vw] md:w-[388px] shrink-0 bg-white rounded-lg shadow-xl shadow-black/5 overflow-hidden border border-gray-50 flex flex-col">
+                <div class="group w-[85vw] md:w-[388px] shrink-0 bg-white rounded-lg shadow-xl shadow-black/5 overflow-hidden border border-gray-50 flex flex-col transform-gpu transition-transform duration-300 ease-out hover:-translate-y-1">
                     {{-- Card Image --}}
-                    <div class="relative h-[340px] overflow-hidden m-2 rounded-lg">
+                    <div class="relative h-[340px] overflow-hidden m-2 rounded-lg transform-gpu">
                         @php
                             $localImages = [
                                 'raja-ampat-paradise' => 'images/destinations/raja-ampat.png',
@@ -457,11 +462,11 @@
                                 'yogyakarta-heritage-tour' => 'images/destinations/yogyakarta.png',
                                 'dieng-plateau-adventure' => 'images/destinations/dieng.png',
                             ];
-                            $cardImg = $dest->featured_image 
-                                ? asset('storage/' . $dest->featured_image) 
+                            $cardImg = $dest->featured_image
+                                ? asset('storage/' . $dest->featured_image)
                                 : (isset($localImages[$dest->slug]) ? asset($localImages[$dest->slug]) : 'https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=800&q=80&fit=crop');
                         @endphp
-                        <img src="{{ $cardImg }}" alt="{{ $dest->name }}" class="w-full h-full object-cover">
+                        <img src="{{ $cardImg }}" alt="{{ $dest->name }}" class="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105 transform-gpu">
                         
                         {{-- Bottom Badges --}}
                         <div class="absolute bottom-4 left-4 flex">
@@ -525,7 +530,7 @@
         </div>
 
         {{-- Bottom Pagination Controls --}}
-        <div class="flex items-center justify-center md:justify-start gap-3 mt-6">
+        <div class="flex items-center justify-center md:justify-start gap-3 mt-6" data-aos="fade-up" data-aos-delay="200">
             <div class="flex items-center gap-3">
                 <button onclick="scrollPopular('left')" class="w-11 h-11 md:w-12 md:h-12 rounded-lg border border-gray-100 flex items-center justify-center text-dark-400 hover:text-primary-500 hover:border-primary-500/50 hover:bg-primary-50 transition-all shadow-sm active:scale-90 group">
                     <svg class="w-5 h-5 group-hover:-translate-x-0.5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"/></svg>
@@ -553,7 +558,7 @@
 
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {{-- Section Header --}}
-        <div class="text-center mb-16">
+        <div class="text-center mb-16" data-aos="fade-up">
             <h2 class="text-3xl md:text-5xl font-black text-dark-900 leading-tight">
                 <span class="block md:inline">What Our</span>
                 <span class="block md:inline"><span class="text-primary-500 text-stroke-thin">Travelers</span> Say</span>
@@ -586,7 +591,16 @@
             @endphp
 
             @foreach($testimonials as $testi)
-            <div class="bg-white p-8 rounded-lg shadow-xl shadow-black/5 border border-gray-100/50 flex flex-col hover:-translate-y-2 transition-all duration-500 h-full">
+            @php
+                $testiAos = [
+                    0 => ['anim' => 'flip-left',  'delay' => '0'],
+                    1 => ['anim' => 'fade-up',    'delay' => '150'],
+                    2 => ['anim' => 'flip-right', 'delay' => '300'],
+                ];
+                $ta = $testiAos[$loop->index] ?? ['anim' => 'fade-up', 'delay' => '0'];
+            @endphp
+            <div class="bg-white p-8 rounded-lg shadow-xl shadow-black/5 border border-gray-100/50 flex flex-col hover:-translate-y-2 transition-all duration-500 h-full"
+                 data-aos="{{ $ta['anim'] }}" data-aos-delay="{{ $ta['delay'] }}">
                 {{-- Review Text --}}
                 <p class="text-dark-400 text-sm italic leading-relaxed mb-8 flex-grow">"{{ $testi['text'] }}"</p>
                 
@@ -617,7 +631,7 @@
 {{-- ============================================ --}}
 <section class="py-28 bg-gray-50/50">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center mb-16">
+        <div class="text-center mb-16" data-aos="fade-up">
             <h2 class="text-4xl md:text-5xl font-black text-dark-900 mb-6">Frequently Asked Questions</h2>
             <p class="text-dark-400 font-medium uppercase tracking-widest text-xs opacity-70">FAQs address common inquiries and provide essential information, helping users find solutions quickly.</p>
         </div>
@@ -634,7 +648,8 @@
             @endphp
 
             @foreach($faqs as $index => $faq)
-            <div class="group bg-white rounded-lg border border-gray-100 overflow-hidden transition-all duration-300 hover:shadow-xl hover:shadow-black/5">
+            <div class="group bg-white rounded-lg border border-gray-100 overflow-hidden transition-all duration-300 hover:shadow-xl hover:shadow-black/5"
+                 data-aos="fade-up" data-aos-delay="{{ $index * 80 }}">
                 <button onclick="toggleFaq({{ $index }})" class="w-full px-8 py-6 flex items-center justify-between text-left">
                     <span class="text-base font-black text-dark-900 group-hover:text-primary-500 transition-colors">{{ $faq['q'] }}</span>
                     <svg class="w-5 h-5 text-dark-300 transform transition-transform duration-300 faq-icon-{{ $index }}" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M19 9l-7 7-7-7"/></svg>
@@ -934,7 +949,21 @@
 
     // Init: layout cards + auto-play + hover pause
     document.addEventListener('DOMContentLoaded', () => {
-        layoutCards(0); // Initial layout
+        const heroCards = document.querySelectorAll('.hero-card');
+        const heroWrapper = document.getElementById('hero-cards-wrapper');
+
+        // Disable transition so initial layout is instant (no flash animation)
+        heroCards.forEach(card => { card.style.transition = 'none'; });
+
+        layoutCards(0);
+
+        // Restore transitions after two frames, then fade in the wrapper
+        requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+                heroCards.forEach(card => { card.style.transition = ''; });
+                if (heroWrapper) heroWrapper.style.opacity = '1';
+            });
+        });
 
         const heroSection = document.getElementById('hero-section');
         if (heroSection) {

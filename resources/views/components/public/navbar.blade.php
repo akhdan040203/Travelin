@@ -58,6 +58,22 @@
                             </button>
                         </form>
                     @else
+                        {{-- Wishlist icon — standalone di desktop, di luar dropdown --}}
+                        <a href="{{ route('user.wishlist') }}"
+                           aria-label="Wishlist"
+                           class="js-wishlist-nav-target relative flex h-9 w-9 items-center justify-center rounded-full transition-all duration-200
+                                  {{ $useTransparentNavbar ? 'text-white hover:bg-white/15' : 'text-dark-700 hover:bg-gray-100' }}">
+                            <svg class="js-wishlist-nav-icon h-5 w-5 {{ $wishlistCount > 0 ? 'text-red-500' : '' }}"
+                                 fill="{{ $wishlistCount > 0 ? 'currentColor' : 'none' }}"
+                                 stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"
+                                      d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+                            </svg>
+                            <span class="js-wishlist-badge absolute -right-0.5 -top-0.5 min-w-4 h-4 rounded-full bg-red-500 px-1 text-[9px] leading-4 text-white text-center font-bold {{ $wishlistCount > 0 ? '' : 'hidden' }}">
+                                {{ $wishlistCount > 9 ? '9+' : $wishlistCount }}
+                            </span>
+                        </a>
+
                         <details class="relative group" style="z-index: 99995;">
                             <summary class="list-none cursor-pointer flex items-center gap-2 rounded-full py-1.5 pl-1.5 pr-3 transition-all {{ $useTransparentNavbar ? 'text-white hover:bg-white/10' : 'text-dark-900 hover:bg-gray-100' }}">
                                 <span class="w-8 h-8 rounded-full bg-gradient-to-br from-primary-400 to-primary-600 flex items-center justify-center overflow-hidden text-white text-xs font-bold shadow-md shadow-primary-500/20">
@@ -78,13 +94,6 @@
                                     <p class="text-xs text-dark-400 truncate">{{ auth()->user()->email }}</p>
                                 </div>
                                 <div class="p-2">
-                                    <a href="{{ route('user.wishlist') }}" class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-dark-600 hover:bg-primary-50 hover:text-primary-600 transition-colors">
-                                        <span class="relative">
-                                            <svg class="js-wishlist-nav-icon w-4 h-4 {{ $wishlistCount > 0 ? 'text-red-500' : '' }}" fill="{{ $wishlistCount > 0 ? 'currentColor' : 'none' }}" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
-                                            <span class="js-wishlist-badge absolute -right-2 -top-2 min-w-4 h-4 rounded-full bg-red-500 px-1 text-[9px] leading-4 text-white text-center font-bold {{ $wishlistCount > 0 ? '' : 'hidden' }}">{{ $wishlistCount > 9 ? '9+' : $wishlistCount }}</span>
-                                        </span>
-                                        <span class="flex-1">Wishlist</span>
-                                    </a>
                                     <a href="{{ route('profile') }}" class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-dark-600 hover:bg-primary-50 hover:text-primary-600 transition-colors">
                                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
                                         Profile Setting

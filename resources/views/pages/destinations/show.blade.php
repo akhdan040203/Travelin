@@ -209,22 +209,25 @@
                 <p class="mt-5 text-base leading-8 text-dark-500">{{ $destination->description ?? $destination->short_description }}</p>
             </div>
 
-            <div>
+            <div data-aos="fade-up" data-aos-delay="50">
                 <p class="text-xs font-black uppercase tracking-[0.25em] text-primary-500">Gallery</p>
                 <h2 class="mt-3 text-3xl font-black text-dark-900">Galeri Foto</h2>
                 <div class="mt-6 grid grid-cols-3 gap-4">
                     @foreach($gallery as $image)
-                        <img src="{{ $image }}" alt="{{ $destination->name }} gallery" class="h-60 w-full rounded-2xl object-cover shadow-lg shadow-black/5">
+                        <img src="{{ $image }}" alt="{{ $destination->name }} gallery"
+                             class="h-60 w-full rounded-2xl object-cover shadow-lg shadow-black/5"
+                             data-aos="zoom-in" data-aos-delay="{{ $loop->index * 100 }}">
                     @endforeach
                 </div>
             </div>
 
-            <div>
+            <div data-aos="fade-up">
                 <p class="text-xs font-black uppercase tracking-[0.25em] text-primary-500">Benefits</p>
                 <h2 class="mt-3 text-3xl font-black text-dark-900">Apa Saja yang Didapat</h2>
                 <div class="mt-6 grid grid-cols-2 gap-4">
                     @foreach($benefits as $benefit)
-                        <div class="flex items-center gap-3 rounded-2xl border border-primary-100 bg-primary-50 px-4 py-4 text-sm font-semibold text-dark-700">
+                        <div class="flex items-center gap-3 rounded-2xl border border-primary-100 bg-primary-50 px-4 py-4 text-sm font-semibold text-dark-700"
+                             data-aos="fade-up" data-aos-delay="{{ $loop->index * 60 }}">
                             <span class="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-primary-500 text-white">
                                 <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
                             </span>
@@ -234,12 +237,13 @@
                 </div>
             </div>
 
-            <div>
+            <div data-aos="fade-up">
                 <p class="text-xs font-black uppercase tracking-[0.25em] text-primary-500">Trip Plan</p>
                 <h2 class="mt-3 text-3xl font-black text-dark-900">Itinerary</h2>
                 <div class="mt-6 space-y-4">
                     @foreach($itinerary as $item)
-                        <div class="flex gap-4 rounded-2xl border border-gray-100 bg-white p-5 shadow-lg shadow-black/5">
+                        <div class="flex gap-4 rounded-2xl border border-gray-100 bg-white p-5 shadow-lg shadow-black/5"
+                             data-aos="fade-right" data-aos-delay="{{ $loop->index * 100 }}">
                             <div class="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-dark-900 text-xs font-black uppercase text-white">{{ $item['day'] }}</div>
                             <div>
                                 <h3 class="font-black text-dark-900">{{ $item['title'] }}</h3>
@@ -251,7 +255,7 @@
             </div>
         </div>
 
-        <aside>
+        <aside data-aos="fade-left" data-aos-delay="200">
             <div class="sticky top-28 rounded-3xl border border-gray-100 bg-white p-6 shadow-2xl shadow-black/10">
                 <h3 class="text-xl font-black text-dark-900">Siap berangkat?</h3>
                 <p class="mt-2 text-sm leading-6 text-dark-400">Pilih jadwal terbaik dan amankan slot perjalananmu.</p>

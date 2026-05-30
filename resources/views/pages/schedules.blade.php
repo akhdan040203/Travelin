@@ -5,7 +5,7 @@
 @section('content')
 {{-- Page Header --}}
 <section class="pt-32 pb-12 bg-gradient-to-br from-gray-50 to-white">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center" data-aos="fade-up">
         <h1 class="section-title text-4xl">Jadwal Keberangkatan</h1>
         <p class="section-subtitle mx-auto">Pilih jadwal terbaik untuk petualangan kamu</p>
 
@@ -13,7 +13,7 @@
         @php
             $selectedDestination = $destinations->firstWhere('id', (int) request('destination'));
         @endphp
-        <form id="schedule-search-card" action="{{ route('schedules') }}" method="GET" class="relative mt-8 mx-auto max-w-6xl rounded-[28px] bg-white px-5 py-5 md:px-7 md:py-6 shadow-2xl shadow-black/10 border border-gray-100/70 cursor-pointer md:cursor-default transition-all duration-300" style="z-index: 2000;">
+        <form id="schedule-search-card" action="{{ route('schedules') }}" method="GET" class="relative mt-8 mx-auto max-w-6xl rounded-[28px] bg-white px-5 py-5 md:px-7 md:py-6 shadow-2xl shadow-black/10 border border-gray-100/70 cursor-pointer md:cursor-default transition-all duration-300" style="z-index: 2000;" data-aos="fade-up" data-aos-delay="150">
             <div class="mb-0 md:mb-5 flex items-start justify-between gap-4 text-left">
                 <div>
                     <p class="text-xs text-dark-300 font-medium">Your Schedule</p>
@@ -86,7 +86,8 @@
         @if($schedules->count() > 0)
             <div class="md:hidden divide-y divide-gray-100 border-y border-gray-100">
                 @foreach($schedules as $schedule)
-                    <div class="flex items-center gap-4 border-l-4 border-primary-500 bg-white py-5 pl-4 pr-1">
+                    <div class="flex items-center gap-4 border-l-4 border-primary-500 bg-white py-5 pl-4 pr-1"
+                         data-aos="fade-right" data-aos-delay="{{ $loop->index * 60 }}">
                         <div class="w-14 h-14 bg-primary-50 rounded-2xl flex flex-col items-center justify-center flex-shrink-0">
                             <span class="text-lg font-black text-primary-500">{{ $schedule->departure_date->format('d') }}</span>
                             <span class="text-[10px] font-bold text-primary-500 uppercase">{{ $schedule->departure_date->format('M') }}</span>
@@ -105,7 +106,8 @@
 
             <div class="hidden md:grid md:grid-cols-2 lg:grid-cols-3 gap-6">
                 @foreach($schedules as $schedule)
-                    <div class="card-travel p-6">
+                    <div class="card-travel p-6"
+                         data-aos="zoom-in-up" data-aos-delay="{{ $loop->index * 80 }}">
                         {{-- Date Header --}}
                         <div class="flex items-center gap-4 mb-4">
                             <div class="w-16 h-16 bg-primary-50 rounded-2xl flex flex-col items-center justify-center flex-shrink-0">

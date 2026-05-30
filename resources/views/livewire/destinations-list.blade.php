@@ -12,7 +12,7 @@
             ];
             $selectedPriceLabel = $priceLabels[$priceRange] ?? 'Any';
         @endphp
-        <div id="destination-search-card" class="relative bg-white rounded-[28px] shadow-2xl shadow-black/10 px-5 py-5 md:px-7 md:py-6 border border-gray-100/70 cursor-pointer md:cursor-default transition-all duration-300" style="z-index: 1001;">
+        <div id="destination-search-card" class="relative bg-white rounded-[28px] shadow-2xl shadow-black/10 px-5 py-5 md:px-7 md:py-6 border border-gray-100/70 cursor-pointer md:cursor-default transition-all duration-300" style="z-index: 1001;" data-aos="fade-up" data-aos-delay="100">
             <div class="mb-0 md:mb-5 flex items-start justify-between gap-4">
                 <div>
                     <p class="text-xs text-dark-300 font-medium">Your Location</p>
@@ -108,7 +108,7 @@
     </div>
 
     @if($destinations->count() > 0)
-        <div class="flex items-center justify-between mb-6">
+        <div class="flex items-center justify-between mb-6" data-aos="fade-up">
             <h2 class="text-dark-900 font-bold text-sm">Semua Destinasi</h2>
             <p class="text-dark-400 text-xs">Menampilkan {{ $destinations->count() }} dari {{ $destinations->total() }} hasil</p>
         </div>
@@ -117,10 +117,16 @@
             @foreach($destinations as $dest)
                 @php
                     $isWishlisted = auth()->check() ? auth()->user()->hasWishlisted($dest->id) : false;
+                    $aosAnimations = ['fade-up', 'zoom-in-up', 'fade-up', 'zoom-in-up', 'fade-up', 'zoom-in-up'];
+                    $aosAnim = $aosAnimations[$loop->index % 6];
+                    $aosDelay = ($loop->index % 3) * 100;
                 @endphp
-                <div class="group bg-white rounded-lg shadow-xl shadow-black/5 overflow-hidden transition-all duration-500 hover:-translate-y-2 border border-gray-50 flex flex-col h-full">
+                {{-- AOS wrapper terpisah: AOS di luar, hover di dalam (hindari override CSS transition) --}}
+                <div data-aos="{{ $aosAnim }}" data-aos-delay="{{ $aosDelay }}" wire:key="dest-{{ $dest->id }}" class="h-full">
+                <div class="group bg-white rounded-lg shadow-xl shadow-black/5 overflow-hidden border border-gray-50 flex flex-col h-full
+                            transform-gpu transition-transform duration-300 ease-out hover:-translate-y-2">
                     {{-- Card Image --}}
-                    <div class="relative h-[300px] md:h-[320px] overflow-hidden m-2 rounded-lg">
+                    <div class="relative h-75 md:h-80 overflow-hidden m-2 rounded-lg transform-gpu">
                         @php
                             $localImages = [
                                 'raja-ampat-paradise' => 'images/destinations/raja-ampat.png',
@@ -130,13 +136,13 @@
                                 'yogyakarta-heritage-tour' => 'images/destinations/yogyakarta.png',
                                 'dieng-plateau-adventure' => 'images/destinations/dieng.png',
                             ];
-                            $cardImg = $dest->featured_image 
-                                ? asset('storage/' . $dest->featured_image) 
+                            $cardImg = $dest->featured_image
+                                ? asset('storage/' . $dest->featured_image)
                                 : (isset($localImages[$dest->slug]) ? asset($localImages[$dest->slug]) : 'https://images.unsplash.com/photo-1544644181-1484b3fdfc62?w=800&q=80&fit=crop');
                         @endphp
-                        <img src="{{ $cardImg }}" 
-                             alt="{{ $dest->name }}" 
-                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" loading="lazy">
+                        <img src="{{ $cardImg }}"
+                             alt="{{ $dest->name }}"
+                             class="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105 transform-gpu" loading="lazy">
                         <a href="{{ route('destinations.show', $dest->slug) }}" class="absolute inset-0 z-10" aria-label="Lihat detail {{ $dest->name }}"></a>
                         
                         <div class="absolute top-3 right-3 z-20">
@@ -198,18 +204,19 @@
                                 <span class="text-xs text-dark-300 line-through block">Rp {{ number_format($dest->price * 1.2, 0, ',', '.') }}</span>
                                 <span class="block truncate text-xl font-bold text-primary-500">{{ $dest->formatted_price }}</span>
                             </div>
-                            <a href="{{ route('destinations.show', $dest->slug) }}" class="inline-flex h-9 flex-shrink-0 items-center justify-center rounded-lg bg-dark-900 px-4 text-[10px] font-black uppercase tracking-widest text-white hover:bg-primary-500 transition-colors">
+                            <a href="{{ route('destinations.show', $dest->slug) }}" class="inline-flex h-9 shrink-0 items-center justify-center rounded-lg bg-dark-900 px-4 text-[10px] font-black uppercase tracking-widest text-white hover:bg-primary-500 transition-colors">
                                 Book
                             </a>
                         </div>
                     </div>
                 </div>
+                </div>{{-- /AOS wrapper --}}
             @endforeach
         </div>
 
         {{-- Load More --}}
         @if($destinations->hasMorePages())
-            <div class="text-center mt-14">
+            <div class="text-center mt-14" data-aos="fade-up">
                 <button wire:click="loadMore" wire:loading.attr="disabled" class="bg-dark-900 text-white px-8 py-3 rounded-xl font-bold text-xs uppercase tracking-wider hover:bg-primary-500 transition-all shadow-lg active:scale-95">
                     <span wire:loading.remove>Tampilkan Lebih Banyak</span>
                     <span wire:loading>Memuat...</span>
@@ -217,7 +224,7 @@
             </div>
         @endif
     @else
-        <div class="text-center py-20 bg-gray-50 rounded-2xl border border-dashed border-gray-200">
+        <div class="text-center py-20 bg-gray-50 rounded-2xl border border-dashed border-gray-200" data-aos="zoom-in">
             <h3 class="text-2xl font-bold text-dark-900">Destinasi Tidak Ditemukan</h3>
             <p class="text-dark-400 mt-2 mb-8 text-sm">Maaf, kami tidak menemukan petualangan yang cocok.</p>
             <button wire:click="$set('search', ''); $set('category', '');" class="bg-primary-500 text-white px-6 py-2.5 rounded-xl font-bold text-xs uppercase tracking-wider hover:bg-primary-600 transition-all">Lihat Semua</button>
