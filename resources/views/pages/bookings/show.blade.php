@@ -73,10 +73,10 @@
         if ($currentIdx === false) $currentIdx = 0;
 
         $stepMeta = [
-            'pending'   => ['label'=>'Booking Dibuat','icon'=>'<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>','time'=>$booking->created_at],
+            'pending'   => ['label'=>'Booking','icon'=>'<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>','time'=>$booking->created_at],
             'paid'      => ['label'=>'Pembayaran','icon'=>'<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/>','time'=>$booking->paid_at],
-            'confirmed' => ['label'=>'Dikonfirmasi','icon'=>'<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>','time'=>$booking->confirmed_at],
-            'ongoing'   => ['label'=>'Trip Berjalan','icon'=>'<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>','time'=>null],
+            'confirmed' => ['label'=>'Menunggu Jadwal','icon'=>'<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>','time'=>$booking->confirmed_at],
+            'ongoing'   => ['label'=>'Perjalanan','icon'=>'<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>','time'=>null],
             'completed' => ['label'=>'Selesai','icon'=>'<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/>','time'=>null],
         ];
     @endphp
@@ -104,7 +104,8 @@
             @foreach($normalFlow as $i => $step)
             @php
                 $meta = $stepMeta[$step];
-                if ($i < $currentIdx)       { $dc='done';    $lc='done'; }
+                $stepComplete = $i < $currentIdx || ($booking->status !== 'pending' && $i === $currentIdx);
+                if ($stepComplete)          { $dc='done';    $lc='done'; }
                 elseif ($i === $currentIdx) { $dc='active';  $lc='active'; }
                 else                        { $dc='waiting'; $lc=''; }
                 $connClass = ($i > 0 && $i <= $currentIdx) ? 'done' : 'waiting';
@@ -128,6 +129,7 @@
         </div>
 
         {{-- Status message --}}
+        @if($booking->status !== 'paid')
         <div class="mt-5 rounded-xl p-4
             @if($booking->status==='pending') bg-yellow-50 border border-yellow-100
             @elseif(in_array($booking->status,['paid','confirmed'])) bg-blue-50 border border-blue-100
@@ -160,6 +162,7 @@
             </div>
             @endif
         </div>
+        @endif
 
         @else
         {{-- Cancelled tracker --}}
@@ -188,15 +191,27 @@
     <div class="rounded-2xl bg-white shadow-lg shadow-black/5 border border-gray-100 p-6 space-y-5">
 
         {{-- Destination --}}
+        @php
+            $destination = $booking->schedule->destination;
+            $destinationImages = [
+                'raja-ampat-paradise' => 'images/destinations/raja-ampat.png',
+                'bromo-sunrise-experience' => 'images/destinations/bromo.png',
+                'bali-island-hopping' => 'images/destinations/bali.png',
+                'taman-nasional-komodo' => 'images/destinations/komodo.png',
+                'yogyakarta-heritage-tour' => 'images/destinations/yogyakarta.png',
+                'dieng-plateau-adventure' => 'images/destinations/dieng.png',
+            ];
+            $destinationImage = $destination->featured_image
+                ? asset('storage/' . $destination->featured_image)
+                : asset($destinationImages[$destination->slug] ?? 'images/destinations/bali.png');
+        @endphp
         <div class="flex items-start gap-4">
-            <div class="w-16 h-16 rounded-xl bg-gradient-to-br from-primary-400 to-primary-600 flex-shrink-0 overflow-hidden">
-                @if($booking->schedule->destination->featured_image)
-                    <img src="{{ asset('storage/'.$booking->schedule->destination->featured_image) }}" class="w-full h-full object-cover">
-                @endif
+            <div class="w-16 h-16 rounded-xl bg-gray-100 flex-shrink-0 overflow-hidden">
+                <img src="{{ $destinationImage }}" alt="{{ $destination->name }}" class="w-full h-full object-cover">
             </div>
             <div>
-                <h1 class="font-black text-dark-900 text-lg">{{ $booking->schedule->destination->name }}</h1>
-                <p class="text-dark-400 text-sm">{{ $booking->schedule->destination->location }}</p>
+                <h1 class="font-black text-dark-900 text-lg">{{ $destination->name }}</h1>
+                <p class="text-dark-400 text-sm">{{ $destination->location }}</p>
                 <p class="text-dark-400 text-xs mt-1">
                     {{ $booking->schedule->departure_date->format('d M Y') }} →
                     {{ $booking->schedule->return_date->format('d M Y') }}

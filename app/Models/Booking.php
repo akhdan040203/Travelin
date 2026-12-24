@@ -89,10 +89,10 @@ class Booking extends Model
     public function getStatusLabelAttribute(): string
     {
         return match ($this->status) {
-            'pending' => 'Menunggu Pembayaran',
-            'paid' => 'Menunggu Konfirmasi Admin',
-            'confirmed' => 'Waiting Keberangkatan',
-            'ongoing' => 'Trip Berjalan',
+            'pending' => 'Booking',
+            'paid' => 'Pembayaran',
+            'confirmed' => 'Menunggu Jadwal',
+            'ongoing' => 'Perjalanan',
             'completed' => 'Selesai',
             'cancelled' => 'Dibatalkan',
             'refunded' => 'Refund',

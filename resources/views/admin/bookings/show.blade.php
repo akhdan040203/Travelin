@@ -11,19 +11,16 @@
     <h2 class="text-sm font-black text-dark-900 uppercase tracking-widest mb-8 text-center">Progres Perjalanan</h2>
     
     @php
-        $flow = ['pending', 'confirmed', 'ongoing', 'completed'];
+        $flow = ['pending', 'paid', 'confirmed', 'ongoing', 'completed'];
         $isCancelled = in_array($booking->status, ['cancelled', 'refunded']);
         
-        if ($booking->status === 'paid') {
-            $currentIdx = 0.5;
-        } else {
-            $currentIdx = array_search($booking->status, $flow);
-            if ($currentIdx === false) $currentIdx = 0;
-        }
+        $currentIdx = array_search($booking->status, $flow);
+        if ($currentIdx === false) $currentIdx = 0;
 
         $statusLabels = [
             'pending'   => 'Booking',
-            'confirmed' => 'Waiting',
+            'paid'      => 'Pembayaran',
+            'confirmed' => 'Menunggu Jadwal',
             'ongoing'   => 'Perjalanan',
             'completed' => 'Selesai'
         ];
@@ -42,9 +39,10 @@
         @if(!$isCancelled)
             @foreach($flow as $i => $step)
                 <div class="relative flex flex-col items-center flex-1 z-10">
+                    @php $stepComplete = $i < $currentIdx || ($booking->status !== 'pending' && $i === $currentIdx); @endphp
                     <div class="w-9 h-9 rounded-full flex items-center justify-center transition-all border-2
-                        {{ $i < $currentIdx ? 'bg-emerald-500 border-emerald-500 text-white' : ($i <= $currentIdx ? 'bg-primary-500 border-primary-500 text-white shadow-xl shadow-primary-500/30' : 'bg-white border-gray-100 text-gray-300') }}">
-                        @if($i < $currentIdx)
+                        {{ $stepComplete ? 'bg-emerald-500 border-emerald-500 text-white' : ($i === $currentIdx ? 'bg-primary-500 border-primary-500 text-white shadow-xl shadow-primary-500/30' : 'bg-white border-gray-100 text-gray-300') }}">
+                        @if($stepComplete)
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg>
                         @elseif($i == $currentIdx)
                             <div class="w-2 h-2 bg-white rounded-full animate-pulse"></div>
@@ -86,7 +84,7 @@
                     $colors = ['pending'=>'bg-yellow-50 text-yellow-700 border-yellow-100','paid'=>'bg-blue-50 text-blue-700 border-blue-100','confirmed'=>'bg-emerald-50 text-emerald-700 border-emerald-100','ongoing'=>'bg-indigo-50 text-indigo-700 border-indigo-100','completed'=>'bg-emerald-50 text-emerald-700 border-emerald-100','cancelled'=>'bg-red-50 text-red-700 border-red-100','refunded'=>'bg-gray-50 text-gray-700 border-gray-100'];
                 @endphp
                 <span class="px-3 py-1 text-[10px] font-black uppercase tracking-wider rounded-full border {{ $colors[$booking->status] ?? 'bg-gray-100' }}">
-                    {{ $booking->status === 'confirmed' ? 'Waiting' : ($booking->status === 'ongoing' ? 'Perjalanan' : $booking->status_label) }}
+                    {{ $booking->status_label }}
                 </span>
             </div>
             
@@ -132,7 +130,7 @@
             <form action="{{ route('admin.bookings.updateStatus', $booking) }}" method="POST" class="space-y-4">
                 @csrf @method('PATCH')
                 <select name="status" class="w-full px-4 py-3.5 rounded-xl border border-gray-200 text-xs font-bold bg-white focus:border-primary-500 focus:ring-4 focus:ring-primary-500/10 transition-all">
-                    @foreach(['pending' => 'Booking (Pending)', 'paid' => 'Menunggu Konfirmasi', 'confirmed' => 'Waiting (Siap)', 'ongoing' => 'Perjalanan', 'completed' => 'Selesai', 'cancelled' => 'Dibatalkan', 'refunded' => 'Refund'] as $val => $label)
+        @foreach(['pending' => 'Booking', 'paid' => 'Pembayaran', 'confirmed' => 'Menunggu Jadwal', 'ongoing' => 'Perjalanan', 'completed' => 'Selesai', 'cancelled' => 'Dibatalkan', 'refunded' => 'Refund'] as $val => $label)
                         <option value="{{ $val }}" {{ $booking->status === $val ? 'selected' : '' }}>{{ $label }}</option>
                     @endforeach
                 </select>

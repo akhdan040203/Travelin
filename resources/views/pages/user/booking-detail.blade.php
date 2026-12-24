@@ -123,7 +123,7 @@
 
         $stepMeta = [
             'pending'   => [
-                'label' => 'Booking Dibuat',
+                'label' => 'Booking',
                 'icon'  => '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>',
                 'time'  => $booking->created_at,
             ],
@@ -133,12 +133,12 @@
                 'time'  => $booking->paid_at,
             ],
             'confirmed' => [
-                'label' => 'Dikonfirmasi',
+                'label' => 'Menunggu Jadwal',
                 'icon'  => '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>',
                 'time'  => $booking->confirmed_at,
             ],
             'ongoing'   => [
-                'label' => 'Trip Berjalan',
+                'label' => 'Perjalanan',
                 'icon'  => '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064"/>',
                 'time'  => null,
             ],
@@ -185,7 +185,9 @@
                 @php
                     $meta = $stepMeta[$step];
 
-                    if ($i < $currentIdx) {
+                    $stepComplete = $i < $currentIdx || ($booking->status !== 'pending' && $i === $currentIdx);
+
+                    if ($stepComplete) {
                         $dotClass   = 'done';
                         $lblClass   = 'done';
                     } elseif ($i === $currentIdx) {
@@ -233,6 +235,7 @@
         </div>
 
         {{-- Short description of current step --}}
+        @if($booking->status !== 'paid')
         <div class="mt-5 rounded-xl p-4
             @if($booking->status==='pending') bg-yellow-50 border border-yellow-100
             @elseif(in_array($booking->status,['paid','confirmed'])) bg-blue-50 border border-blue-100
@@ -303,6 +306,7 @@
             </div>
             @endif
         </div>
+        @endif
 
         @else
         {{-- ─────── CANCELLED / REFUNDED TRACKER ─────── --}}
@@ -394,16 +398,27 @@
             {{-- Destination Info --}}
             <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
                 <h2 class="font-bold text-dark-900 mb-4">Detail Perjalanan</h2>
+                @php
+                    $destination = $booking->schedule->destination;
+                    $destinationImages = [
+                        'raja-ampat-paradise' => 'images/destinations/raja-ampat.png',
+                        'bromo-sunrise-experience' => 'images/destinations/bromo.png',
+                        'bali-island-hopping' => 'images/destinations/bali.png',
+                        'taman-nasional-komodo' => 'images/destinations/komodo.png',
+                        'yogyakarta-heritage-tour' => 'images/destinations/yogyakarta.png',
+                        'dieng-plateau-adventure' => 'images/destinations/dieng.png',
+                    ];
+                    $destinationImage = $destination->featured_image
+                        ? asset('storage/' . $destination->featured_image)
+                        : asset($destinationImages[$destination->slug] ?? 'images/destinations/bali.png');
+                @endphp
                 <div class="flex items-start gap-4">
-                    <div class="w-20 h-20 bg-gradient-to-br from-primary-400 to-primary-600 rounded-xl flex-shrink-0 overflow-hidden">
-                        @if($booking->schedule->destination->featured_image)
-                            <img src="{{ asset('storage/' . $booking->schedule->destination->featured_image) }}"
-                                 class="w-full h-full object-cover">
-                        @endif
+                    <div class="w-20 h-20 bg-gray-100 rounded-xl flex-shrink-0 overflow-hidden">
+                        <img src="{{ $destinationImage }}" alt="{{ $destination->name }}" class="w-full h-full object-cover">
                     </div>
                     <div class="flex-1">
-                        <h3 class="font-bold text-dark-900">{{ $booking->schedule->destination->name }}</h3>
-                        <p class="text-dark-400 text-sm mt-1">{{ $booking->schedule->destination->location }}</p>
+                        <h3 class="font-bold text-dark-900">{{ $destination->name }}</h3>
+                        <p class="text-dark-400 text-sm mt-1">{{ $destination->location }}</p>
                         <div class="mt-3 flex flex-wrap gap-2">
                             <span class="inline-flex items-center gap-1 text-xs bg-gray-100 text-dark-600 px-3 py-1 rounded-full font-medium">
                                 <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">

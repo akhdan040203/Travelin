@@ -10,22 +10,17 @@
 
     @forelse($bookings as $booking)
         @php
-            // Sequence 4 Tahap: Booking -> Waiting -> Perjalanan -> Selesai
-            $flow = ['pending', 'confirmed', 'ongoing', 'completed'];
-            // Jika status 'paid' (sudah bayar tapi belum dikonfirmasi admin), kita anggap masih di posisi 'Booking' menuju 'Waiting'
+            // Sequence 5 Tahap: Booking -> Pembayaran -> Menunggu Jadwal -> Perjalanan -> Selesai
+            $flow = ['pending', 'paid', 'confirmed', 'ongoing', 'completed'];
             $isCancelled = in_array($booking->status, ['cancelled', 'refunded']);
             
-            // Logika index aktif
-            if ($booking->status === 'paid') {
-                $currentIdx = 0.5; // Berada di antara Booking dan Waiting
-            } else {
-                $currentIdx = array_search($booking->status, $flow);
-                if ($currentIdx === false) $currentIdx = 0;
-            }
+            $currentIdx = array_search($booking->status, $flow);
+            if ($currentIdx === false) $currentIdx = 0;
 
             $statusLabels = [
                 'pending'   => 'Booking',
-                'confirmed' => 'Waiting',
+                'paid'      => 'Pembayaran',
+                'confirmed' => 'Menunggu Jadwal',
                 'ongoing'   => 'Perjalanan',
                 'completed' => 'Selesai'
             ];
@@ -88,9 +83,10 @@
                             @foreach($flow as $i => $step)
                                 <div class="relative flex flex-col items-center flex-1 z-10">
                                     {{-- Dot --}}
+                                    @php $stepComplete = $i < $currentIdx || ($booking->status !== 'pending' && $i === $currentIdx); @endphp
                                     <div class="w-7 h-7 rounded-full flex items-center justify-center transition-all duration-300 border-2
-                                        {{ $i < $currentIdx ? 'bg-emerald-500 border-emerald-500 text-white' : ($i <= $currentIdx ? 'bg-primary-500 border-primary-500 text-white shadow-lg shadow-primary-500/30' : 'bg-white border-gray-100 text-gray-300') }}">
-                                        @if($i < $currentIdx)
+                                        {{ $stepComplete ? 'bg-emerald-500 border-emerald-500 text-white' : ($i === $currentIdx ? 'bg-primary-500 border-primary-500 text-white shadow-lg shadow-primary-500/30' : 'bg-white border-gray-100 text-gray-300') }}">
+                                        @if($stepComplete)
                                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg>
                                         @elseif($i == $currentIdx)
                                             <div class="w-1.5 h-1.5 bg-white rounded-full animate-pulse"></div>

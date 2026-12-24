@@ -27,7 +27,7 @@
 
             @if($snapToken)
                 <button id="pay-button" class="inline-flex h-13 w-full items-center justify-center rounded-2xl bg-primary-500 px-6 py-4 text-sm font-black text-white shadow-lg shadow-primary-500/25 hover:bg-primary-600 transition">
-                    Bayar dengan Midtrans
+                    Bayar
                 </button>
             @else
                 <div class="rounded-2xl bg-yellow-50 p-4 text-sm font-semibold text-yellow-700">

@@ -95,9 +95,9 @@
                             'refunded' => 'bg-gray-100 text-gray-700',
                         ];
                         $statusLabels = [
-                            'pending' => 'Menunggu',
-                            'confirmed' => 'Dikonfirmasi',
-                            'paid' => 'Dibayar',
+                            'pending' => 'Booking',
+                            'confirmed' => 'Menunggu Jadwal',
+                            'paid' => 'Pembayaran',
                             'completed' => 'Selesai',
                             'cancelled' => 'Dibatalkan',
                             'refunded' => 'Refund',

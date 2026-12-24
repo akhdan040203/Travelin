@@ -28,7 +28,6 @@
                         ['route' => 'home', 'label' => 'Home'],
                         ['route' => 'destinations.index', 'label' => 'Destinasi'],
                         ['route' => 'schedules', 'label' => 'Jadwal'],
-                        ['route' => 'faq', 'label' => 'FAQ'],
                         ['route' => 'contact', 'label' => 'Kontak'],
                     ];
                 @endphp

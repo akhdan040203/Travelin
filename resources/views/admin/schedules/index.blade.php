@@ -12,13 +12,12 @@
 {{-- Filter --}}
 <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-4 mb-6">
     <form action="{{ route('admin.schedules.index') }}" method="GET" class="flex flex-wrap gap-3">
-        <select name="destination" class="px-4 py-2.5 rounded-xl border border-gray-200 text-sm bg-white focus:border-primary-500">
+        <select name="destination" onchange="this.form.submit()" class="px-4 py-2.5 rounded-xl border border-gray-200 text-sm bg-white focus:border-primary-500 cursor-pointer">
             <option value="">Semua Destinasi</option>
             @foreach($destinations as $dest)
                 <option value="{{ $dest->id }}" {{ request('destination') == $dest->id ? 'selected' : '' }}>{{ $dest->name }}</option>
             @endforeach
         </select>
-        <button type="submit" class="px-5 py-2.5 bg-dark-900 text-white rounded-xl text-sm font-medium hover:bg-dark-800">Filter</button>
     </form>
 </div>
 

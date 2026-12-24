@@ -19,7 +19,6 @@ Route::get('/destinations/{slug}', [DestinationController::class, 'show'])->name
 
 Route::get('/schedules', [ScheduleController::class, 'index'])->name('schedules');
 
-Route::get('/faq', [PageController::class, 'faq'])->name('faq');
 Route::get('/contact', [PageController::class, 'contact'])->name('contact');
 Route::post('/contact', [PageController::class, 'contactStore'])->name('contact.store');
 

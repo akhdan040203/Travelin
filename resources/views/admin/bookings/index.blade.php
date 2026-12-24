@@ -5,15 +5,14 @@
 {{-- Filters --}}
 <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-4 mb-6">
     <form action="{{ route('admin.bookings.index') }}" method="GET" class="flex flex-wrap gap-3">
-        <input type="text" name="search" value="{{ request('search') }}" placeholder="Cari kode/nama..."
+        <input type="text" name="search" value="{{ request('search') }}" placeholder="Cari kode/nama..." onkeydown="if (event.key === 'Enter') this.form.submit()"
                class="flex-1 min-w-[200px] px-4 py-2.5 rounded-xl border border-gray-200 text-sm focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20">
-        <select name="status" class="px-4 py-2.5 rounded-xl border border-gray-200 text-sm bg-white focus:border-primary-500">
+        <select name="status" onchange="this.form.submit()" class="px-4 py-2.5 rounded-xl border border-gray-200 text-sm bg-white focus:border-primary-500 cursor-pointer">
             <option value="">Semua Status</option>
-            @foreach(['pending' => 'Booking (Pending)', 'paid' => 'Menunggu Konfirmasi', 'confirmed' => 'Waiting (Siap)', 'ongoing' => 'Perjalanan', 'completed' => 'Selesai', 'cancelled' => 'Dibatalkan', 'refunded' => 'Refund'] as $val => $label)
+            @foreach(['pending' => 'Booking', 'paid' => 'Pembayaran', 'confirmed' => 'Menunggu Jadwal', 'ongoing' => 'Perjalanan', 'completed' => 'Selesai', 'cancelled' => 'Dibatalkan', 'refunded' => 'Refund'] as $val => $label)
                 <option value="{{ $val }}" {{ request('status') == $val ? 'selected' : '' }}>{{ $label }}</option>
             @endforeach
         </select>
-        <button type="submit" class="px-5 py-2.5 bg-dark-900 text-white rounded-xl text-sm font-medium hover:bg-dark-800 transition-colors">Filter</button>
     </form>
 </div>
 
@@ -53,7 +52,7 @@
                         <div class="inline-flex flex-col items-center">
                             <span class="text-sm font-bold text-dark-900 mb-1">{{ $booking->participants }} Peserta</span>
                             <span class="text-[9px] font-black uppercase px-2 py-0.5 rounded-full {{ $colors[$booking->status] ?? 'bg-gray-100' }}">
-                                {{ $booking->status === 'confirmed' ? 'Waiting' : ($booking->status === 'ongoing' ? 'Perjalanan' : $booking->status_label) }}
+                                {{ $booking->status_label }}
                             </span>
                         </div>
                     </td>
@@ -65,7 +64,7 @@
                             <select name="status"
                                     onchange="this.classList.add('opacity-50','pointer-events-none'); this.form.submit();"
                                     class="w-48 rounded-xl border border-gray-200 bg-white px-3 py-2 text-[11px] font-bold text-dark-700 focus:border-primary-500 focus:ring-4 focus:ring-primary-500/10 cursor-pointer transition-all">
-                                @foreach(['pending' => 'Booking (Pending)', 'paid' => 'Menunggu Konfirmasi', 'confirmed' => 'Waiting (Siap)', 'ongoing' => 'Perjalanan', 'completed' => 'Selesai', 'cancelled' => 'Dibatalkan', 'refunded' => 'Refund'] as $val => $label)
+                                @foreach(['pending' => 'Booking', 'paid' => 'Pembayaran', 'confirmed' => 'Menunggu Jadwal', 'ongoing' => 'Perjalanan', 'completed' => 'Selesai', 'cancelled' => 'Dibatalkan', 'refunded' => 'Refund'] as $val => $label)
                                     <option value="{{ $val }}" {{ $booking->status === $val ? 'selected' : '' }}>{{ $label }}</option>
                                 @endforeach
                             </select>

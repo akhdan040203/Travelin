@@ -83,18 +83,33 @@
 {{-- Schedule Cards --}}
 <section class="py-12 bg-white">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        @php
+            $destinationImages = [
+                'raja-ampat-paradise' => 'images/destinations/raja-ampat.png',
+                'bromo-sunrise-experience' => 'images/destinations/bromo.png',
+                'bali-island-hopping' => 'images/destinations/bali.png',
+                'taman-nasional-komodo' => 'images/destinations/komodo.png',
+                'yogyakarta-heritage-tour' => 'images/destinations/yogyakarta.png',
+                'dieng-plateau-adventure' => 'images/destinations/dieng.png',
+            ];
+        @endphp
         @if($schedules->count() > 0)
             <div class="md:hidden divide-y divide-gray-100 border-y border-gray-100">
                 @foreach($schedules as $schedule)
+                    @php
+                        $destinationImage = $schedule->destination->featured_image
+                            ? asset('storage/' . $schedule->destination->featured_image)
+                            : asset($destinationImages[$schedule->destination->slug] ?? 'images/destinations/bali.png');
+                    @endphp
                     <div class="flex items-center gap-4 border-l-4 border-primary-500 bg-white py-5 pl-4 pr-1"
                          data-aos="fade-right" data-aos-delay="{{ $loop->index * 60 }}">
-                        <div class="w-14 h-14 bg-primary-50 rounded-2xl flex flex-col items-center justify-center flex-shrink-0">
-                            <span class="text-lg font-black text-primary-500">{{ $schedule->departure_date->format('d') }}</span>
-                            <span class="text-[10px] font-bold text-primary-500 uppercase">{{ $schedule->departure_date->format('M') }}</span>
+                        <div class="w-14 h-14 rounded-2xl bg-gray-100 overflow-hidden flex-shrink-0">
+                            <img src="{{ $destinationImage }}" alt="{{ $schedule->destination->name }}" class="w-full h-full object-cover">
                         </div>
                         <a href="{{ route('destinations.show', $schedule->destination->slug) }}" class="min-w-0 flex-1">
                             <h3 class="font-black text-dark-900 leading-tight truncate">{{ $schedule->destination->name }}</h3>
                             <p class="mt-1 text-sm text-dark-400 truncate">{{ $schedule->destination->location }}</p>
+                            <p class="mt-1 text-[11px] font-medium text-dark-300">{{ $schedule->departure_date->format('d M Y') }} → {{ $schedule->return_date->format('d M Y') }}</p>
                             <div class="mt-2 flex items-center justify-between gap-3">
                                 <span class="text-xs font-bold text-primary-500">{{ $schedule->formatted_price }}</span>
                                 <span class="text-[10px] font-semibold text-dark-300">Sisa {{ $schedule->available_slots }} slot</span>
@@ -106,13 +121,17 @@
 
             <div class="hidden md:grid md:grid-cols-2 lg:grid-cols-3 gap-6">
                 @foreach($schedules as $schedule)
+                    @php
+                        $destinationImage = $schedule->destination->featured_image
+                            ? asset('storage/' . $schedule->destination->featured_image)
+                            : asset($destinationImages[$schedule->destination->slug] ?? 'images/destinations/bali.png');
+                    @endphp
                     <div class="card-travel p-6"
                          data-aos="zoom-in-up" data-aos-delay="{{ $loop->index * 80 }}">
                         {{-- Date Header --}}
                         <div class="flex items-center gap-4 mb-4">
-                            <div class="w-16 h-16 bg-primary-50 rounded-2xl flex flex-col items-center justify-center flex-shrink-0">
-                                <span class="text-xl font-bold text-primary-500">{{ $schedule->departure_date->format('d') }}</span>
-                                <span class="text-xs font-medium text-primary-500 uppercase">{{ $schedule->departure_date->format('M') }}</span>
+                            <div class="w-16 h-16 rounded-2xl bg-gray-100 overflow-hidden flex-shrink-0">
+                                <img src="{{ $destinationImage }}" alt="{{ $schedule->destination->name }}" class="w-full h-full object-cover">
                             </div>
                             <div class="min-w-0">
                                 <h3 class="font-bold text-dark-900 truncate">{{ $schedule->destination->name }}</h3>

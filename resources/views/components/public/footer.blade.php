@@ -20,7 +20,6 @@
                 <h4 class="text-[10px] font-black text-dark-900 uppercase tracking-[0.2em] mb-6">Support</h4>
                 <ul class="space-y-4">
                     <li><a href="#" class="text-dark-300 hover:text-primary-500 text-xs font-bold transition-all">Support Center</a></li>
-                    <li><a href="#" class="text-dark-300 hover:text-primary-500 text-xs font-bold transition-all">FAQs</a></li>
                     <li><a href="#" class="text-dark-300 hover:text-primary-500 text-xs font-bold transition-all">Troubleshooting</a></li>
                     <li><a href="#" class="text-dark-300 hover:text-primary-500 text-xs font-bold transition-all">Feedback</a></li>
                 </ul>
